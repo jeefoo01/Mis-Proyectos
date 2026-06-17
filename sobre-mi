@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mateo López | Perfil IT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <h1>Mateo Gonzalo López</h1>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section class="intro">
+      <p class="tag">Soporte IT | Desarrollo Web Trainee | Sistemas</p>
+      <h2>Estudiante de Ingeniería en Sistemas y Técnico Superior en Programación</h2>
+      <p>
+        Busco mi primera oportunidad en el mercado IT, aportando conocimientos en programación,
+        desarrollo web, soporte básico, comunicación clara y predisposición para aprender.
+      </p>
+      <a class="btn" href="#proyectos">Ver proyectos</a>
+    </section>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sobre mí</h2>
+      <p>
+        Me encuentro formándome en Ingeniería en Sistemas de Información en UTN Córdoba.
+        Finalicé la Tecnicatura Superior en Programación y actualmente refuerzo mis conocimientos
+        en desarrollo web, bases de datos, control de versiones y soporte técnico.
+      </p>
+    </section>
+
+    <section>
+      <h2>Conocimientos</h2>
+      <div class="skills">
+        <span>Python</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>SQL</span>
+        <span>Git/GitHub</span>
+        <span>Windows</span>
+        <span>Soporte IT</span>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+
+      <article class="card">
+        <h3>Gestor de Tickets IT</h3>
+        <p>Aplicación web simple para registrar incidencias técnicas, asignar prioridad y controlar estados.</p>
+      </article>
+
+      <article class="card">
+        <h3>Sistema de Stock</h3>
+        <p>Aplicación en Python con SQLite para alta, búsqueda y control básico de productos.</p>
+      </article>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Email: matelopez01@gmail.com</p>
+      <p>LinkedIn: linkedin.com/in/mateo-lopez-029658342</p>
+      <p>GitHub: github.com/tu-usuario</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Mateo Gonzalo López</p>
+  </footer>
+</body>
+</html>
