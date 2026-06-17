@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Tickets IT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Gestor de Tickets IT</h1>
+      <p>Registro básico de incidencias técnicas para soporte interno.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Nuevo ticket</h2>
+
+      <form id="ticketForm">
+        <label>
+          Usuario
+          <input type="text" id="usuario" placeholder="Ej: Juan Pérez" required />
+        </label>
+
+        <label>
+          Problema
+          <input type="text" id="problema" placeholder="Ej: No funciona la impresora" required />
+        </label>
+
+        <label>
+          Prioridad
+          <select id="prioridad">
+            <option>Baja</option>
+            <option>Media</option>
+            <option>Alta</option>
+          </select>
+        </label>
+
+        <button type="submit">Agregar ticket</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Tickets registrados</h2>
+      <div id="ticketList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: bold;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background: #14365f;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.ticket {
+  border-left: 5px solid #14365f;
+  background: #f8fafc;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ticket-actions button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+
+const form = document.getElementById("ticketForm");
+const ticketList = document.getElementById("ticketList");
+
+let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
+
+function guardarTickets() {
+  localStorage.setItem("tickets", JSON.stringify(tickets));
+}
+
+function mostrarTickets() {
+  ticketList.innerHTML = "";
+
+  if (tickets.length === 0) {
+    ticketList.innerHTML = "<p>No hay tickets registrados.</p>";
+    return;
+  }
+
+  tickets.forEach((ticket, index) => {
+    const div = document.createElement("div");
+    div.className = "ticket";
+
+    div.innerHTML = `
+      <strong>#${index + 1} - ${ticket.problema}</strong>
+      <p><strong>Usuario:</strong> ${ticket.usuario}</p>
+      <p><strong>Prioridad:</strong> ${ticket.prioridad}</p>
+      <p><strong>Estado:</strong> ${ticket.estado}</p>
+      <div class="ticket-actions">
+        <button onclick="cambiarEstado(${index})">Cambiar estado</button>
+        <button onclick="eliminarTicket(${index})">Eliminar</button>
+      </div>
+    `;
+
+    ticketList.appendChild(div);
+  });
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const nuevoTicket = {
+    usuario: document.getElementById("usuario").value,
+    problema: document.getElementById("problema").value,
+    prioridad: document.getElementById("prioridad").value,
+    estado: "Pendiente"
+  };
+
+  tickets.push(nuevoTicket);
+  guardarTickets();
+  mostrarTickets();
+  form.reset();
+});
+
+function cambiarEstado(index) {
+  if (tickets[index].estado === "Pendiente") {
+    tickets[index].estado = "En proceso";
+  } else if (tickets[index].estado === "En proceso") {
+    tickets[index].estado = "Resuelto";
+  } else {
+    tickets[index].estado = "Pendiente";
+  }
+
+  guardarTickets();
+  mostrarTickets();
+}
+
+function eliminarTicket(index) {
+  tickets.splice(index, 1);
+  guardarTickets();
+  mostrarTickets();
+}
+
+mostrarTickets();
