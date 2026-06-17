@@ -1,136 +1,37 @@
-import sqlite3
+[README.md](https://github.com/user-attachments/files/29062410/README.md)
+# Hola, soy Mateo Gonzalo López 
 
-DB_NAME = "stock.db"
+Soy estudiante de Ingeniería en Sistemas de Información en UTN Córdoba, Argentina y Técnico Superior en Programación.
 
-def conectar():
-    return sqlite3.connect(DB_NAME)
+Me encuentro buscando mi primera oportunidad en el mercado IT, principalmente en áreas como Soporte IT, Desarrollo Web Trainee, QA inicial o posiciones vinculadas a sistemas.
 
-def crear_tabla():
-    conexion = conectar()
-    cursor = conexion.cursor()
+## Tecnologías y conocimientos
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS productos (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nombre TEXT NOT NULL,
-            categoria TEXT NOT NULL,
-            stock INTEGER NOT NULL,
-            precio REAL NOT NULL
-        )
-    """)
+- Python
+- HTML
+- CSS
+- JavaScript
+- SQL
+- Git / GitHub
+- Windows / macOS
+- Soporte técnico básico
 
-    conexion.commit()
-    conexion.close()
+## Actualmente estoy reforzando
 
-def agregar_producto():
-    nombre = input("Nombre del producto: ")
-    categoria = input("Categoría: ")
-    stock = int(input("Stock: "))
-    precio = float(input("Precio: "))
+- Programación
+- Desarrollo web
+- Bases de datos
+- Control de versiones
+- Inglés técnico
+- Oratoria y comunicación profesional
 
-    conexion = conectar()
-    cursor = conexion.cursor()
+## Proyectos destacados
 
-    cursor.execute("""
-        INSERT INTO productos (nombre, categoria, stock, precio)
-        VALUES (?, ?, ?, ?)
-    """, (nombre, categoria, stock, precio))
+- Gestor de Tickets IT
+- Sistema de Stock en Python
+- Portfolio personal web
 
-    conexion.commit()
-    conexion.close()
+## Contacto
 
-    print("Producto agregado correctamente.")
-
-def listar_productos():
-    conexion = conectar()
-    cursor = conexion.cursor()
-
-    cursor.execute("SELECT * FROM productos")
-    productos = cursor.fetchall()
-
-    conexion.close()
-
-    if len(productos) == 0:
-        print("No hay productos cargados.")
-        return
-
-    for producto in productos:
-        print(f"ID: {producto[0]} | Nombre: {producto[1]} | Categoría: {producto[2]} | Stock: {producto[3]} | Precio: ${producto[4]}")
-
-def buscar_producto():
-    nombre = input("Ingrese el nombre a buscar: ")
-
-    conexion = conectar()
-    cursor = conexion.cursor()
-
-    cursor.execute("SELECT * FROM productos WHERE nombre LIKE ?", (f"%{nombre}%",))
-    productos = cursor.fetchall()
-
-    conexion.close()
-
-    if len(productos) == 0:
-        print("No se encontraron productos.")
-        return
-
-    for producto in productos:
-        print(f"ID: {producto[0]} | Nombre: {producto[1]} | Categoría: {producto[2]} | Stock: {producto[3]} | Precio: ${producto[4]}")
-
-def actualizar_stock():
-    producto_id = int(input("Ingrese el ID del producto: "))
-    nuevo_stock = int(input("Ingrese el nuevo stock: "))
-
-    conexion = conectar()
-    cursor = conexion.cursor()
-
-    cursor.execute("UPDATE productos SET stock = ? WHERE id = ?", (nuevo_stock, producto_id))
-
-    conexion.commit()
-    conexion.close()
-
-    print("Stock actualizado correctamente.")
-
-def eliminar_producto():
-    producto_id = int(input("Ingrese el ID del producto a eliminar: "))
-
-    conexion = conectar()
-    cursor = conexion.cursor()
-
-    cursor.execute("DELETE FROM productos WHERE id = ?", (producto_id,))
-
-    conexion.commit()
-    conexion.close()
-
-    print("Producto eliminado correctamente.")
-
-def menu():
-    crear_tabla()
-
-    while True:
-        print("\n--- Sistema de Stock ---")
-        print("1. Agregar producto")
-        print("2. Listar productos")
-        print("3. Buscar producto")
-        print("4. Actualizar stock")
-        print("5. Eliminar producto")
-        print("6. Salir")
-
-        opcion = input("Seleccione una opción: ")
-
-        if opcion == "1":
-            agregar_producto()
-        elif opcion == "2":
-            listar_productos()
-        elif opcion == "3":
-            buscar_producto()
-        elif opcion == "4":
-            actualizar_stock()
-        elif opcion == "5":
-            eliminar_producto()
-        elif opcion == "6":
-            print("Programa finalizado.")
-            break
-        else:
-            print("Opción incorrecta. Intente nuevamente.")
-
-if __name__ == "__main__":
-    menu()
+- LinkedIn: linkedin.com/in/mateo-lopez-029658342
+- Email: matelopez01@gmail.com
