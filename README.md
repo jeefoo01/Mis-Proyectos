@@ -1,2 +1,37 @@
-# Mis-Proyectos
-Estudiante de Ingeniería en Sistemas en UTN Córdoba y Técnico Superior en Programación. Interesado en Soporte IT, Desarrollo Web y QA inicial. Cuento con conocimientos en Python, HTML, CSS, JavaScript y SQL. Busco mi primera oportunidad IT para aprender, aportar y crecer profesionalmente.
+
+# Hola, soy Mateo Gonzalo López 
+
+Soy estudiante de Ingeniería en Sistemas de Información en UTN Córdoba y Técnico Superior en Programación.
+
+Me encuentro buscando mi primera oportunidad en el mercado IT, principalmente en áreas como Soporte IT, Desarrollo Web Trainee, QA inicial o posiciones vinculadas a sistemas.
+
+## Tecnologías y conocimientos
+
+- Python
+- HTML
+- CSS
+- JavaScript
+- SQL
+- Git / GitHub
+- Windows / macOS
+- Soporte técnico básico
+
+## Actualmente estoy reforzando
+
+- Programación
+- Desarrollo web
+- Bases de datos
+- Control de versiones
+- Inglés técnico
+- Oratoria y comunicación profesional
+
+## Proyectos destacados
+
+- Gestor de Tickets IT
+- Sistema de Stock en Python
+- Portfolio personal web
+
+## Contacto
+
+- LinkedIn: linkedin.com/in/mateo-lopez-029658342
+- Email: matelopez01@gmail.com
